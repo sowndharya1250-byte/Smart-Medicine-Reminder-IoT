@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* Header */
+
+header {
+    background: #2563eb;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Sections */
+
+section {
+    margin-bottom: 25px;
+}
+
+section h2 {
+    margin-bottom: 15px;
+}
+
+/* Patient */
+
+.patient-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.patient-box p {
+    margin: 8px 0;
+}
+
+/* Medicine Cards */
+
+.medicine-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.medicine-card h3 {
+    margin-bottom: 8px;
+}
+
+.medicine-card p {
+    margin: 5px 0;
+    color: #64748b;
+}
+
+/* Status */
+
+.status {
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.taken {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.missed {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Summary */
+
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.summary-box {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.summary-box h3 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+/* Button */
+
+.actions {
+    text-align: center;
+}
+
+#addMedicine {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#addMedicine:hover {
+    background: #1d4ed8;
+}
+
+/* Caregiver */
+
+.caregiver {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.caregiver p {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #64748b;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .medicine-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .summary-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Add Medicine Form */
+
+.add-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.medicine-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.medicine-form label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.medicine-form input,
+.medicine-form select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.medicine-form input:focus,
+.medicine-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.medicine-form button {
+    margin-top: 15px;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.medicine-form button:hover {
+    background: #1d4ed8;
+}
+
+.medicine-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.taken-button {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.taken-button:hover {
+    background: #15803d;
+}
+
+
+/* Medicine action area */
+
+.medicine-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* Common medicine buttons */
+
+.medicine-action button {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+/* Simulate box opening */
+
+.open-button {
+    background: #2563eb;
+    color: white;
+}
+
+.open-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* Mark as taken */
+
+.taken-button {
+    background: #16a34a;
+    color: white;
+}
+
+.taken-button:hover {
+    background: #15803d;
+}
+
+
+/* Reminder status */
+
+.status.reminder {
+    background: #f59e0b;
+    color: white;
+}
+
+
+/* Taken status */
+
+.status.taken {
+    background: #16a34a;
+    color: white;
+}
+
+
+/* Missed status */
+
+.status.missed {
+    background: #dc2626;
+    color: white;
+}
+
+
+/* Box opened */
+
+.status.opened {
+    background: #2563eb;
+    color: white;
+}
+
+/* Caregiver Alert Section */
+
+.caregiver-section {
+    margin-top: 25px;
+}
+
+.caregiver-section h2 {
+    margin-bottom: 15px;
+}
+
+.caregiver-alert {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 5px solid #dc2626;
+    background: #fee2e2;
+}
+
+.caregiver-alert strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.no-alert {
+    padding: 15px;
+    border-radius: 10px;
+    background: #dcfce7;
+}

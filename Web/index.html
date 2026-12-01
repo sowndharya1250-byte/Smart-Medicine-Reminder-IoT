@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Medicine Reminder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>💊 Smart Medicine Box</h1>
+        <p>Medicine Reminder & Caregiver Dashboard</p>
+    </header>
+
+    <section class="patient">
+        <h2>Patient Information</h2>
+
+        <div class="patient-box">
+            <p><strong>Patient:</strong> Demo User</p>
+            <p><strong>Date:</strong> <span id="date"></span></p>
+        </div>
+    </section>
+
+    <section class="medicines">
+
+        <h2>Today's Medicines</h2>
+
+        <div id="medicineList">
+
+            <div class="medicine-card">
+
+                <div>
+                    <h3>💊 BP Tablet</h3>
+                    <p>Dosage: 1 Tablet</p>
+                    <p>Time: 08:00 AM</p>
+                    <p>Compartment: 1</p>
+                </div>
+
+                <div class="status taken">
+                    ✓ TAKEN
+                </div>
+
+            </div>
+
+            <div class="medicine-card">
+
+                <div>
+                    <h3>💊 Diabetes Tablet</h3>
+                    <p>Dosage: 1 Tablet</p>
+                    <p>Time: 01:00 PM</p>
+                    <p>Compartment: 2</p>
+                </div>
+
+                <div class="status pending">
+                    ⏳ PENDING
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Add Medicine Form -->
+
+    <section class="add-section">
+
+        <h2>Add Medicine</h2>
+
+        <div class="medicine-form">
+
+            <label>Medicine Name</label>
+            <input type="text" id="medicineName" placeholder="Enter medicine name">
+
+            <label>Dosage</label>
+            <input type="text" id="dosage" placeholder="Example: 1 Tablet">
+
+            <label>Medicine Time</label>
+            <input type="time" id="medicineTime">
+
+            <label>Compartment Number</label>
+            <select id="compartment">
+                <option value="">Select compartment</option>
+                <option value="1">Compartment 1</option>
+                <option value="2">Compartment 2</option>
+                <option value="3">Compartment 3</option>
+                <option value="4">Compartment 4</option>
+            </select>
+
+            <button id="addMedicine">
+                + Add Medicine
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Summary -->
+
+    <section class="summary">
+
+        <h2>Today's Summary</h2>
+
+        <div class="summary-container">
+
+            <div class="summary-box">
+                <h3 id="totalDoses">2</h3>
+                <p>Total Doses</p>
+            </div>
+
+            <div class="summary-box">
+                <h3 id="takenDoses">1</h3>
+                <p>Taken</p>
+            </div>
+
+            <div class="summary-box">
+                <h3 id="pendingDoses">1</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="summary-box">
+                <h3 id="missedDoses">0</h3>
+                <p>Missed</p>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- Caregiver Alerts -->
+
+<section class="caregiver-section">
+
+    <h2>🚨 Caregiver Alerts</h2>
+
+    <div id="caregiverAlerts">
+
+        <p class="no-alert">
+            ✓ No active alerts
+        </p>
+
+    </div>
+
+</section>
+
+
+    <!-- Caregiver -->
+
+    <section class="caregiver">
+
+        <h2>Caregiver Status</h2>
+
+        <p id="caregiverStatus">
+            ✓ System is monitoring today's medicines.
+        </p>
+
+    </section>
+
+
+    <footer>
+
+        <p>Smart Medicine Reminder System</p>
+        <p>IoT-Based Medicine Monitoring</p>
+
+    </footer>
+
+</div>
+
+<!-- <script src="script.js"></script> -->
+
+<script type="module">
+    import { initializeApp }
+        from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+
+    import {
+        getFirestore,
+        collection,
+        addDoc,
+        getDocs
+    }
+    from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+    
+
+    const firebaseConfig = {
+            apiKey: "AIzaSyBmN9d0MJVIcBBmYMj5-1f2yk26bFeqJDU",
+            authDomain: "smart-medicine-reminder-4759c.firebaseapp.com",
+            projectId: "smart-medicine-reminder-4759c",
+            storageBucket: "smart-medicine-reminder-4759c.firebasestorage.app",
+            messagingSenderId: "1038945795459",
+            appId: "1:1038945795459:web:d05a799bfec5a1fdb5cab6",
+            measurementId: "G-ZVE49X3BC1"
+
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.firebaseDB = db;
+    window.firebaseFirestore = {
+        collection,
+        addDoc,
+        getDocs
+    };
+</script>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
